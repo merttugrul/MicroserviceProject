@@ -1,0 +1,24 @@
+## Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+
+## Visual Studio / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+## SQLite
+*.db
+*.db-shm
+*.db-wal
+
+## Others
+*.log
+.DS_Store
+node_modules/
+appsettings.Development.json
