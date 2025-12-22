@@ -2,6 +2,7 @@
 using BookAPP.Features.Books;
 using CORE.APP.Models;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpGet]
+        [Authorize] // 🔒 Authenticated kullanıcılar
         public async Task<IActionResult> Get(ILogger<AuthorController> logger, IMediator mediator)
         {
             var query = await _mediator.Send(new AuthorQueryRequest());
@@ -31,6 +33,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpGet("{id}")]
+        [Authorize] // 🔒 Authenticated kullanıcılar
         public async Task<IActionResult> Get(int id)
         {
             var query = await _mediator.Send(new AuthorQueryRequest());
@@ -38,14 +41,17 @@ namespace BookAPI.Controllers
             // Asynchronously find the group with the specified ID.
             // If no group matches, item will be null.
             var item = await query.SingleOrDefaultAsync(AuthorResponse => AuthorResponse.Id == id);
-            
+
+            // If the group is not found, return HTTP 404 Not Found.
             if (item is null)
                 return NotFound();
-            
+
+            // If the group is found, return it with HTTP 200 OK.
             return Ok(item);
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")] // 🔒 Sadece Admin rolü
         public async Task<IActionResult> Post(AuthorCreateRequest request)
         {
             try
@@ -71,6 +77,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")] // 🔒 Sadece Admin rolü
         public async Task<IActionResult> Delete(int id)
         {
             var response =await _mediator.Send(new AuthorDeleteRequest() { Id=id});
@@ -81,6 +88,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpPut]
+        [Authorize(Roles = "Admin")] // 🔒 Sadece Admin rolü
         public async Task<IActionResult> Put(AuthorUpdateRequest request)
         {
             if (ModelState.IsValid)

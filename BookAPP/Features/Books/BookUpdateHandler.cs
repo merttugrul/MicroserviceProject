@@ -48,14 +48,13 @@ namespace BookAPP.Features.Books
 
         public async Task<CommandResponse> Handle(BookUpdateRequest request, CancellationToken cancellationToken)
         {
-            // Book varlığını ve mevcut BookGenres'ı izleyerek getir.
             var entity = await Query(false) 
                 .Include(b => b.BookGenres)
                 .SingleOrDefaultAsync(b => b.Id == request.Id, cancellationToken);
 
             if (entity == null)
                 return Error("Book not found");
-            
+
             entity.Name = request.Name.Trim();
             entity.AuthorId = request.AuthorId;
             entity.Price = request.Price;
@@ -63,10 +62,8 @@ namespace BookAPP.Features.Books
             entity.NumberOfPages = request.NumberOfPages;
             entity.IsTopSeller = request.IsTopSeller;
 
-            // Mevcut BookGenre ilişkilerini sil (ÖNEMLİ: Bu, EF'nin izlediği entity üzerindeki listedir!)
             entity.BookGenres.Clear();
 
-            // Yeni ilişkileri ekle
             if (request.GenreIds != null)
             {
                 foreach (var gid in request.GenreIds.Distinct()) 
@@ -74,12 +71,10 @@ namespace BookAPP.Features.Books
                     entity.BookGenres.Add(new BookGenre
                     {
                         GenreId = gid,
-                        // BookId = entity.Id, // Zaten Book nesnesinin altındayız, gerek yok
                     });
                 }
             }
 
-            //  Kaydet
             Update(entity);
 
             return Success("Book updated successfully.", entity.Id);

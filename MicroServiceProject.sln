@@ -1,6 +1,6 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36212.18 d17.14
+VisualStudioVersion = 17.14.36212.18
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MicroServiceProject.AppHost", "MicroServiceProject.AppHost\MicroServiceProject.AppHost.csproj", "{B1FD6217-FEA1-4DE0-90CB-23DF00CAB1F0}"
 EndProject
@@ -11,6 +11,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookAPP", "BookAPP\BookAPP.csproj", "{0A042FDA-69BD-351D-8539-CDD5281B590B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookAPI", "BookAPI\BookAPI.csproj", "{C1D74915-3AC4-C3D6-B356-87B52714B0CE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Users.API", "Users.API\Users.API.csproj", "{3144838B-072E-8C27-9E4C-D40C0DE23ACB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Users.APP", "Users.APP\Users.APP.csproj", "{BE461438-BE0F-E981-2211-D2F88D1401E6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -38,6 +42,14 @@ Global
 		{C1D74915-3AC4-C3D6-B356-87B52714B0CE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C1D74915-3AC4-C3D6-B356-87B52714B0CE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C1D74915-3AC4-C3D6-B356-87B52714B0CE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3144838B-072E-8C27-9E4C-D40C0DE23ACB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3144838B-072E-8C27-9E4C-D40C0DE23ACB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3144838B-072E-8C27-9E4C-D40C0DE23ACB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3144838B-072E-8C27-9E4C-D40C0DE23ACB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BE461438-BE0F-E981-2211-D2F88D1401E6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BE461438-BE0F-E981-2211-D2F88D1401E6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BE461438-BE0F-E981-2211-D2F88D1401E6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BE461438-BE0F-E981-2211-D2F88D1401E6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

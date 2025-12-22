@@ -22,3 +22,16 @@ obj/
 .DS_Store
 node_modules/
 appsettings.Development.json
+
+# IDE
+.idea/
+.vs/
+*.user
+
+# Build
+bin/
+obj/
+
+# Local DB
+*.db
+BookDb

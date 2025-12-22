@@ -2,6 +2,7 @@
 using BookAPP.Features.Genres;
 using CORE.APP.Models;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,6 +23,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpGet]
+        [Authorize] // 🔒 Authenticated kullanıcılar
         public async Task<IActionResult> Get()
         {
             var query = await _mediator.Send(new GenreQueryRequest());
@@ -30,6 +32,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")] // 🔒 Sadece Admin rolü
         public async Task<IActionResult> Post(GenreCreateRequest request)
         {
 
@@ -58,6 +61,7 @@ namespace BookAPI.Controllers
 
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")] // 🔒 Sadece Admin rolü
         public async Task<IActionResult> Delete(int id)
         {
 
@@ -69,6 +73,7 @@ namespace BookAPI.Controllers
         }
 
         [HttpPut]
+        [Authorize(Roles = "Admin")] // 🔒 Sadece Admin rolü
         public async Task<IActionResult> Put(GenreUpdateRequest request)
         {
             if (ModelState.IsValid)

@@ -37,9 +37,9 @@ namespace BookAPP.Domain
                 .HasForeignKey(book => book.AuthorId)
                 .OnDelete(DeleteBehavior.NoAction);
 
-            // BOOK → GENRE (many-to-many) via BookGenre
-            modelBuilder.Entity<BookGenre>()
-                .HasKey(bg => new { bg.BookId, bg.GenreId }); 
+            //// BOOK → GENRE (many-to-many) via BookGenre
+            //modelBuilder.Entity<BookGenre>()
+            //    .HasKey(bg => new { bg.BookId, bg.GenreId }); 
 
 
             modelBuilder.Entity<BookGenre>()

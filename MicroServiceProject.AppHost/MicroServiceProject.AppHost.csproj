@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\BookAPI\BookAPI.csproj" />
+    <ProjectReference Include="..\Users.API\Users.API.csproj" />
   </ItemGroup>
 
 </Project>

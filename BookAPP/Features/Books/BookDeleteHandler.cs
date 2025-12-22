@@ -19,7 +19,7 @@ namespace BookAPP.Features.Books
     {
         protected override IQueryable<Book> Query(bool isNoTracking = true)
         {
-            return base.Query(isNoTracking);
+            return base.Query(isNoTracking).Include(b => b.BookGenres);
         }
         public BookDeleteHandler(DbContext db) : base(db)
         {
@@ -32,12 +32,10 @@ namespace BookAPP.Features.Books
             if (entity is null)
                 return Error("Book not found");
 
-            var bookGenres = Query<BookGenre>()
-                .Where(bg => bg.BookId == request.Id)
-                .ToList();
+            
 
-            if (bookGenres.Count > 0)
-                Delete(bookGenres);   
+            
+                Delete(entity.BookGenres);   
 
             Delete(entity);
 

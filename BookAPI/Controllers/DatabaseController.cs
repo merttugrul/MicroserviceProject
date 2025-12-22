@@ -1,4 +1,5 @@
 ﻿using BookAPP.Domain;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,6 +8,7 @@ namespace BookAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [AllowAnonymous] // 🔓 Seed endpoint'i public (authentication gerektirmiyor)
     public class DatabaseController : ControllerBase
     {
         private readonly BooksDb _db;

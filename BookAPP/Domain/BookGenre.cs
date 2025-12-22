@@ -11,12 +11,12 @@ namespace BookAPP.Domain
     public class BookGenre: Entity
     {
         // Book table connection
-        [Required]
+        
         public int BookId { get; set; }
         public Book Book { get; set; }
 
         //Genre table connection
-        [Required]
+        
         public int GenreId {  get; set; }
         public Genre Genre { get; set; }
     }

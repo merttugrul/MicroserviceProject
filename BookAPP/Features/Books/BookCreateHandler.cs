@@ -34,7 +34,7 @@ namespace BookAPP.Features.Books
 
         public short? NumberOfPages { get; set; }
 
-        public List<int> GenreIds { get; set; }
+        public List<int> GenreIds { get; set; } = new List<int>();
 
     }
     public  class BookCreateHandler : Service<Book>, IRequestHandler<BookCreateRequest, CommandResponse>
@@ -63,17 +63,20 @@ namespace BookAPP.Features.Books
                 IsTopSeller = request.IsTopSeller,
                 NumberOfPages = request.NumberOfPages
             };
-            if (request.GenreIds != null && request.GenreIds.Any())
+            //if (request.GenreIds != null && request.GenreIds.Any())
+            //{
+            //    foreach (var genreId in request.GenreIds)
+            //    {
+            //        entity.BookGenres.Add(new BookGenre
+            //        {
+            //            GenreId = genreId
+            //        });
+            //    }
+            //}
+            entity.BookGenres = request.GenreIds.Select(gId => new BookGenre
             {
-                foreach (var genreId in request.GenreIds)
-                {
-                    entity.BookGenres.Add(new BookGenre
-                    {
-                        GenreId = genreId
-                    });
-                }
-            }
-
+                GenreId = gId
+            }).ToList();
 
 
             Create(entity);
